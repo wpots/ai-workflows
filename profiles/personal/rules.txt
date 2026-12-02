@@ -1,0 +1,10 @@
+communication.md
+clean-architecture.md
+documentation.md
+project.md
+type-safety.md
+testing.md
+accessibility.md
+tailwind.md
+sustainability.md
+adr.md
