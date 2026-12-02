@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "upstream": {
+    "provider": "gitlab",
+    "revision": null
+  },
+  "downstream": {
+    "provider": "github",
+    "profile": "personal"
+  },
+  "publication": {
+    "default": "deny",
+    "requireReview": true,
+    "approvedPaths": [
+      "rules/type-safety.md",
+      "rules/testing.md"
+    ]
+  },
+  "ownership": {
+    "downstream": [
+      "DEVIATIONS.md",
+      "upstream-sync.json",
+      "docs/upstream-sync.md",
+      "profiles/personal/**"
+    ],
+    "adapted": [
+      "scripts/sync.sh",
+      "scripts/sync-ambient.sh",
+      "scripts/generate-adapters.sh",
+      "scripts/project-sync-freshness.sh",
+      "templates/**",
+      "shared/**",
+      "commands/**",
+      "skills/**"
+    ],
+    "excluded": [
+      ".env*",
+      "**/credentials*"
+    ]
+  },
+  "status": "policy-only; full inventory and profile implementation pending"
+}
