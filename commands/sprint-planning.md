@@ -89,13 +89,13 @@ user's name (to plan in detail). With the CLI:
 jira sprint list --plain                          # confirm the target sprint name
 # whole sprint — for the dependency picture
 jira issue list --plain --no-truncate \
-  --jql 'sprint = "Sprint 8" AND project = ACME'
+  --jql 'sprint = "Sprint 8" AND project = <KEY>'
 # the user's own tickets — planned in detail
 jira issue list --plain --no-truncate \
   -a "<assignee-email>" \
-  --jql 'sprint = "Sprint 8" AND project = ACME'
-jira issue view ACME-XX --plain                    # per-ticket: AC, links, parent
-jira issue view ACME-XX --raw                      # issue type, parent, Flagged, story points
+  --jql 'sprint = "Sprint 8" AND project = <KEY>'
+jira issue view <KEY>-XX --plain                    # per-ticket: AC, links, parent
+jira issue view <KEY>-XX --raw                      # issue type, parent, Flagged, story points
 ```
 
 Without the CLI, query the same JQL through the connector and request status,

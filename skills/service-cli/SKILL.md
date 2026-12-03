@@ -28,7 +28,7 @@ link here instead of carrying their own snippets.
 - **Output is a projection, not a payload.** `--raw | jq '{…}'` returns the
   four fields the skill reads instead of the whole issue with its ADF
   description.
-- **The same string works in every agent.** `jira issue view ACME-12` means the
+- **The same string works in every agent.** `jira issue view <KEY>-12` means the
   same in Claude Code and Codex; `getJiraIssue` is one connector's name
   for it, and two Atlassian connectors do not even agree on that.
 
