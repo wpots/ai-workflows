@@ -37,8 +37,8 @@ from whether a `docs/plans/refinement-<date>.md` already exists for today).
 Ask the user at start (keep it to one question at a time):
 
 1. Which tickets? A sprint name, an explicit key list, or "the next refinement".
-2. Issue-tracker project key (infer from existing backlog filenames, e.g. the
-   uppercase acronym used in `docs/backlog/<KEY>-*.md`).
+2. Issue-tracker project key (`CONVENTIONS.md` § Tooling, else backlog
+   filenames: the uppercase acronym in `docs/backlog/<KEY>-*.md`).
 3. Mode (`prep` / `outcome`) — or let it infer from today's doc.
 
 ## Phase 0 — Tracker connection is mandatory
