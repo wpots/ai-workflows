@@ -28,7 +28,7 @@ Ask the user at start:
 1. Sprint name or id (e.g. `Sprint 2`) — or, in support mode, the month to
    close (e.g. `2026-08`; default: the previous calendar month).
 2. Assignee email (default: the configured Jira user, verify with `jira me`).
-3. Jira project key (infer from existing backlog filenames, e.g. `ACME`).
+3. Jira project key (`CONVENTIONS.md` § Tooling, else backlog filenames).
 4. Flow metrics: yes or no (default no). Yes adds a `## Flow` section to the
    changelog (Phase 3b).
 
