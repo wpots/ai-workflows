@@ -30,7 +30,7 @@ Ask at start, in one batch where the tool allows several questions (otherwise
 one at a time). Skip a question the repo or tracker already answers.
 
 1. Sprint name or id (e.g. `Sprint 7`).
-2. Tracker project key (infer from backlog filenames, e.g. `ACME`).
+2. Tracker project key (`CONVENTIONS.md` § Tooling, else backlog filenames).
 3. Demo environment + base URL (e.g. acceptance `https://...`) — where the live
    demo runs.
 4. **Scope** — whose work goes in:

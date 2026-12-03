@@ -39,7 +39,7 @@ Ask the user at start (one question at a time):
 1. Target sprint name or id (e.g. `Sprint 8`) — the sprint being planned.
 2. Assignee email — whose tickets to plan in detail (default: the configured
    tracker user; verify with `jira me`).
-3. Tracker project key (infer from backlog filenames, e.g. `ACME`).
+3. Tracker project key (`CONVENTIONS.md` § Tooling, else backlog filenames).
 4. The just-closed sprint's gaps document (default: `docs/sprint-<N-1>-gaps.md`)
    and changelog (`docs/sprint-<N-1>-changelog.md`) — the spillover and velocity
    source. If `close-sprint` has not run yet, say so and offer to run it first;
