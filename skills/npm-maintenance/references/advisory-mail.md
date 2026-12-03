@@ -62,8 +62,8 @@ Sinds <datum> staat er een advisory op <pakket>: <GHSA-id>. In het
 
 ## Example
 
-This mail went out for the sharp advisory in Acme on 2026-10-08, to
-`development@greenberry.nl` and the project lead.
+A mail for a sharp advisory, to `development@greenberry.nl` and the project
+lead.
 
 **Onderwerp:** OSV scan (PATCHED) - Acme - GHSA-wq5f-xc86-pv6w
 

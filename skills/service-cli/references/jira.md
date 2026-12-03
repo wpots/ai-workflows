@@ -66,24 +66,24 @@ jira sprint list --state active --plain --columns ID,NAME,STATE
 jira sprint list --state future --plain --columns ID,NAME,START,END
 
 # Issues by JQL — the sprint skills' main query
-jira issue list --jql 'project = ACME AND sprint = "Sprint 8"' --raw \
+jira issue list --jql 'project = <KEY> AND sprint = "Sprint 8"' --raw \
   | jq '.[] | {key, summary: .fields.summary, status: .fields.status.name, type: .fields.issuetype.name, assignee: .fields.assignee.emailAddress, parent: .fields.parent.key}'
 
 # Only the user's own tickets (email from `jira me`)
 jira issue list --jql 'sprint = "Sprint 8"' -a "<email>" --plain --columns key,status,summary
 
 # Beyond the first 100 rows
-jira issue list --jql 'project = ACME AND status != Done' --raw --paginate 100:100
+jira issue list --jql 'project = <KEY> AND status != Done' --raw --paginate 100:100
 
 # One ticket with status, assignee, parent, links and fix versions
-jira issue view ACME-323 --raw \
+jira issue view <KEY>-323 --raw \
   | jq '{key, summary: .fields.summary, status: .fields.status.name, assignee: .fields.assignee.emailAddress, parent: .fields.parent.key, fixVersions: [.fields.fixVersions[].name], links: [.fields.issuelinks[] | {type: .type.name, outward: .outwardIssue.key, inward: .inwardIssue.key}]}'
 
 # Description and acceptance criteria as readable text, with the last comments
-jira issue view ACME-323 --plain --comments 5
+jira issue view <KEY>-323 --plain --comments 5
 
 # Which custom fields carry a value on this instance (story points, sprint)
-jira issue view ACME-323 --raw \
+jira issue view <KEY>-323 --raw \
   | jq '.fields | to_entries[] | select(.key | startswith("customfield")) | select(.value != null) | .key'
 
 # Projects, epics, boards
@@ -107,24 +107,24 @@ on the tracker.
 ```bash
 # Create — body from a file written with the type template; the CLI renders
 # Markdown to Jira's format. --no-input keeps it from prompting or opening an editor.
-jira issue create -p ACME -t Bug -s "<summary>" -a "<email>" -T /path/to/body.md --no-input
-# -P ACME-100 attaches an epic/parent; -l, -y, -C, -r only when the user asks
+jira issue create -p <KEY> -t Bug -s "<summary>" -a "<email>" -T /path/to/body.md --no-input
+# -P <KEY>-100 attaches an epic/parent; -l, -y, -C, -r only when the user asks
 # --custom <name>=<value> sets a custom field by the name listed under
 # issue.fields.custom in the CLI config (populated by `jira init`)
 
 # Put the new issue in a sprint (numeric id from `jira sprint list`)
-jira sprint add 1545 ACME-324
+jira sprint add 1545 <KEY>-324
 
 # Comment — body from a file, no editor
-jira issue comment add ACME-324 -T /path/to/comment.md --no-input
+jira issue comment add <KEY>-324 -T /path/to/comment.md --no-input
 
 # Transition — only after the user's go on this ticket (SKILL.md § Ticket status)
-jira issue move ACME-324 "In Review"
+jira issue move <KEY>-324 "In Review"
 
 # Edit, link, worklog
-jira issue edit ACME-324 -s "<new summary>" --no-input
-jira issue link ACME-324 ACME-100 "Blocks"
-jira issue worklog add ACME-324 "1h 30m"
+jira issue edit <KEY>-324 -s "<new summary>" --no-input
+jira issue link <KEY>-324 <KEY>-100 "Blocks"
+jira issue worklog add <KEY>-324 "1h 30m"
 ```
 
 ## Connector-only remainder

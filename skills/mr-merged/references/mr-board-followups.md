@@ -19,7 +19,7 @@ install, start or repair it, and never wait on it.
 `mr-board task add` has no dedupe (every call mints a new id) and `status` does
 not show a task's link, so a follow-up is found by its title. Write
 `<PROJECT> <kind> !<iid>: <what>`, with `<PROJECT>` the Jira project key
-(`ACME` from `ACME-337`) or the repository name when there is no ticket, in the
+(`<KEY>` from `<KEY>-337`) or the repository name when there is no ticket, in the
 board's language (Dutch):
 
 - `ACME back-merge hotfix !541: production terug naar acceptance en development`

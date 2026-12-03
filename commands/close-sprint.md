@@ -128,10 +128,10 @@ jira sprint list --state active --plain
 # Tickets in the target sprint on the user's name
 jira issue list --plain --no-truncate \
   -a "<assignee-email>" \
-  --jql 'sprint = "Sprint 2" AND project = ACME'
+  --jql 'sprint = "Sprint 2" AND project = <KEY>'
 
 # Per-ticket detail (assignee, status, summary, links)
-jira issue view ACME-XX --plain
+jira issue view <KEY>-XX --plain
 ```
 
 Without the CLI, query the same set by JQL through the connector and request

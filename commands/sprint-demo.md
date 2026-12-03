@@ -78,8 +78,8 @@ With the CLI:
 jira sprint list --state active --plain          # sprint name, start and end
 jira issue list --plain --no-truncate \
   -a "<assignee-email>" \
-  --jql 'sprint = "Sprint 7" AND project = ACME'   # -a only for own-stories scope
-jira issue view ACME-XX --plain                    # per-story detail
+  --jql 'sprint = "Sprint 7" AND project = <KEY>'   # -a only for own-stories scope
+jira issue view <KEY>-XX --plain                    # per-story detail
 ```
 
 Without the CLI, query the same JQL through the connector and request status,
@@ -104,7 +104,7 @@ For each story:
    opgeleverd" and gets its own table next to the planned work on the scope
    slide (Phase 7).
 4. Collect the findings the sprint surfaced but did not fix — issues created
-   during the sprint that are not in it (`project = ACME AND created >= <start>
+   during the sprint that are not in it (`project = <KEY> AND created >= <start>
    AND sprint is EMPTY`) — for the backlog-findings slide.
 5. Flag, do not fix:
    - story created before the sprint start but **not** "planned for Sprint N"
