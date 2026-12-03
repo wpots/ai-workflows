@@ -69,18 +69,18 @@ own project filter and ordering, so put the sort in `--order-by`; an
 
 ## Link the MR
 
-Follow the project's ticket convention. In Acme the title starts with
-the key; the integration reads that.
+Follow the ticket convention in `CONVENTIONS.md` § Conventions, else recent MR
+titles (ask). Commonly the title starts with the key; the integration reads it:
 
-- **Critical:** `ACME-325: fix(deps): …`, and the description starts with
-  `Closes ACME-325`. Add a remote link on the ticket:
+- **Critical:** `<KEY>-<n>: fix(deps): …`, and the description starts with
+  `Closes <KEY>-<n>`. Add a remote link on the ticket:
   `jira issue link remote <KEY> <MR URL> "MR !<iid>: <title>"`. The
   integration moves the ticket when the MR merges, but not a ticket created
   after its MR merged. Report that one in the recap with its status; move it
   only when the user asks and gives a go on that key
   (`skills/service-cli` § Ticket status).
-- **Regular maintenance:** `ACME-319: chore(deps): …`, and the description
-  starts with `Part of ACME-319`. Never `Closes`, `Fixes` or `Resolves`: the
+- **Regular maintenance:** `<KEY>-<n>: chore(deps): …`, and the description
+  starts with `Part of <KEY>-<n>`. Never `Closes`, `Fixes` or `Resolves`: the
   integration would close the quarter's ticket on merge. Add no remote link,
   because that is a change to the quarter's ticket.
 

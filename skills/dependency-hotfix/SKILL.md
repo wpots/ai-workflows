@@ -284,9 +284,9 @@ Include the draft parent message. No go, nothing leaves the machine.
   the production branch with the mechanics of `skills/create-pr/SKILL.md`
   (conventional title, `ai:agent-authored` label, no `--reviewer`: a human
   picks the reviewer, and the Slack message asks for one). Title and
-  description follow the project's ticket convention with the critical
-  ticket's key — in Acme `ACME-325: fix(deps): …` and `Closes ACME-325`
-  on the first line (`Refs` when the hotfix leaves criticals on the ticket).
+  description follow the ticket convention in `CONVENTIONS.md` § Conventions
+  with the critical ticket's key — commonly `<KEY>-<n>: fix(deps): …` and
+  `Closes <KEY>-<n>` on the first line (`Refs` when the hotfix leaves criticals on the ticket).
   Description: the advisories with links, versions before and after, the
   scanner job, the risk-analysis block (Step 3), what was validated, the
   back-merge plan, deploy notes. Then add the MR as a remote link on the

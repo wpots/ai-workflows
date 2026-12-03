@@ -212,6 +212,8 @@ reasoning behind it: `docs/architecture.md`" — and no restated rationale>
 ## Conventions
 
 - <project-specific conventions detected from config files>
+- <ticket convention from recent MR titles, e.g. `<KEY>-<n>: type(scope): …`
+  with `Closes` or `Part of <KEY>-<n>` opening the description>
 - <scaffolding approach, component patterns, etc.>
 
 ## Type Safety

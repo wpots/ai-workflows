@@ -43,7 +43,7 @@ repo answers it:
    only a product owner acts on.
 4. **Language** — the customer's. Default Dutch; the project's `CONVENTIONS.md`
    may name another.
-5. **Tracker project key** — infer from backlog filenames (e.g. `ACME`).
+5. **Tracker project key** — `CONVENTIONS.md` § Tooling, else backlog filenames (e.g. `ACME`).
 
 ## Phase 0 — Sources, in order of trust
 
