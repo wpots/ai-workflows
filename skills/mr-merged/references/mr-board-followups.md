@@ -19,22 +19,22 @@ install, start or repair it, and never wait on it.
 `mr-board task add` has no dedupe (every call mints a new id) and `status` does
 not show a task's link, so a follow-up is found by its title. Write
 `<PROJECT> <kind> !<iid>: <what>`, with `<PROJECT>` the Jira project key
-(`RFW` from `RFW-337`) or the repository name when there is no ticket, in the
+(`ACME` from `ACME-337`) or the repository name when there is no ticket, in the
 board's language (Dutch):
 
-- `RFW back-merge hotfix !541: production terug naar acceptance en development`
-- `OBA release !711: security patch (next 16.4.2) naar productie`
+- `ACME back-merge hotfix !541: production terug naar acceptance en development`
+- `WEB release !711: security patch (next 16.4.2) naar productie`
 
 Find before add, so a resumed run does not file a second one:
 
 ```sh
-mr-board status | jq '[.entries[] | select(.key | startswith("task:")) | select(.section != "done") | select(.title | startswith("RFW back-merge hotfix !541"))]'
+mr-board status | jq '[.entries[] | select(.key | startswith("task:")) | select(.section != "done") | select(.title | startswith("ACME back-merge hotfix !541"))]'
 ```
 
 ## Add
 
 ```sh
-mr-board task add 'RFW back-merge hotfix !541: production terug naar acceptance en development' --next-step 'Na merge en live: production mergen in acceptance en development.' --notes '2026-10-26: hotfix-MR open, auto-merge aan.' --url '<MR url>'
+mr-board task add 'ACME back-merge hotfix !541: production terug naar acceptance en development' --next-step 'Na merge en live: production mergen in acceptance en development.' --notes '2026-10-26: hotfix-MR open, auto-merge aan.' --url '<MR url>'
 ```
 
 `--notes` holds dated facts, never status prose: a note that says "acc: 16.3.7"

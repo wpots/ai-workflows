@@ -60,7 +60,7 @@ Two questions before anything else:
 1. **Production project or PoC/spike?** This decides whether the template method
    is required. Ask it explicitly; never infer it from the repo's size or age.
 2. **Which client?** Greenberry projects live in the client's group, e.g.
-   `greenberrynl/amsterdam-en-partners/iamsterdam-website`. When the client group
+   `greenberrynl/acme/acme-website`. When the client group
    does not exist yet, creating it is the first step.
 
 ### The Greenberry way
@@ -76,9 +76,9 @@ template runs GitLab Import/Export, which copies every MR and issue of the
 template into the new project. The copies keep their numbers, so they also
 use up the project's first MR numbers: with 49 copied MRs, the first real MR
 becomes `!50`. Deleting the copies before the project's first own MR gives the
-number back. trimbos-website did that and its first own MR got `!1`. Once the
+number back. One project did that; its first own MR got `!1`. Once the
 project has an own MR, assume the number is gone; that case is untested. The
-template's tags come along too: trimbos-website started with 26 (`v3.0.0`,
+template's tags come along too: it started with 26 (`v3.0.0`,
 `UNI-*`, `archive/*`), and to the release skill `v3.0.0` reads as the
 project's own latest version. So check the template first. All three counts
 must be `0`:
@@ -131,7 +131,7 @@ edit a script under the plugin cache: it is replaced on update.
 ### Template delta (check 2b)
 
 A project made from `development` starts on a line that keeps moving:
-trimbos-website took five template MRs in its first two days. List the
+One project took five template MRs in its first two days. List the
 template MRs merged or open since `template.commit`, decide per MR whether the
 project has the change, needs a port or is not affected, and write the ports
 to `docs/todo/unicore-template-ports.md`. Each port lands as its own MR, not in
@@ -184,7 +184,7 @@ a second, re-derived copy of it.
 ## Lane 1b — First run
 
 Lanes 0 and 1 read the repository; this lane runs it, the way a developer does
-on day one. On trimbos-website four of the first thirteen commits fixed this
+on day one. In one project four of the first thirteen commits fixed this
 path, each found by accident during other work: the tests failed without CMS
 env, the database had no start script and a wrong example URL, the Payload CLI
 read the encrypted env as plain text and lost port 5432 to another project's

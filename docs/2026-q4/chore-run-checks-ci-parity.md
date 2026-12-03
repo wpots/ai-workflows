@@ -115,11 +115,11 @@ signal and a missing script fails here instead of in the pipeline.
       `node skills/run-checks/scripts/ci-parity.mjs <dir>`.
       - **v4.** A scratch directory with ci-components'
         `tests/fixtures/consumers/npm-clever-storybook/.gitlab-ci.yml`, plus
-        RFW's `package.json` and `.husky/pre-push` from `development`, gives:
+        client project B's `package.json` and `.husky/pre-push` from `development`, gives:
         - `parity: "exact"` and `CI parity: exact (ci-components {sha})`;
         - `scripts` `lint:check, type-check, test` (`scriptsSource: "default"`);
         - no missing scripts, and empty pre-push drift on both sides.
-      - **v3.** RFW's real `.gitlab-ci.yml` gives
+      - **v3.** client project B's real `.gitlab-ci.yml` gives
         `CI parity: approximate (config/ci version/3.1.1)`, with `type_check`
         (3 script lines) and `storybook_test` as project jobs, both
         `extends: .only-mr`.
@@ -141,8 +141,8 @@ signal and a missing script fails here instead of in the pipeline.
 - [x] `node scripts/validate-skills.mjs`: no errors.
       `bash scripts/generate-adapters.sh` regenerated
       `.github/prompts/run-checks.prompt.md` from `commands/run-checks.md`.
-- **Not checked on a project that really uses v4.** None does yet: RFW is still
-  on `config/ci` 3.1.1, and the Trimbos pilot on `4.0.0-rc.1` has not merged its
+- **Not checked on a project that really uses v4.** None does yet: client project B is still
+  on `config/ci` 3.1.1, and the client project A pilot on `4.0.0-rc.1` has not merged its
   include. The first run of `run-checks` there is the live proof.
 
 ## Technical Notes
@@ -174,17 +174,17 @@ The v4 path takes the names from the list and never renames them.
 
 GitHub Actions is out: Greenberry projects run on GitLab.
 
-The first consumer is the RFW canary (DEV-659). Use it for `How to verify` once
+The first consumer is the client project B canary (DEV-659). Use it for `How to verify` once
 it is on v4.
 
 Re-read 2026-10-21, after the gate was met:
 
-- **No project consumes v4 yet.** RFW's `.gitlab-ci.yml` on `development` still
+- **No project consumes v4 yet.** client project B's `.gitlab-ci.yml` on `development` still
   includes `greenberrynl/config/ci` at `version/3.1.1`. ci-components !26
-  (DEV-675) starts the pilots with Trimbos on `4.0.0-rc.1`. For `How to verify`,
+  (DEV-675) starts the pilots with client project A on `4.0.0-rc.1`. For `How to verify`,
   use a scratch project whose `.gitlab-ci.yml` is a copy of a fixture consumer
   in ci-components, such as `tests/fixtures/consumers/npm/.gitlab-ci.yml` or
-  `pnpm/.gitlab-ci.yml`, with a `scripts:` input added. Use the Trimbos project
+  `pnpm/.gitlab-ci.yml`, with a `scripts:` input added. Use the client project A project
   instead once its v4 include has merged.
 - **Pin forms.** The fixture consumers pin the component as `@{sha}`, a
   placeholder that the ci-components harness fills in. Real consumers pin a tag

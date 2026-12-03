@@ -79,7 +79,7 @@ not run does not go in, and the `done` / `in-progress` decision.
 One line, for example:
 
 ```markdown
-- [x] lists open critical tickets — `/greenberry:maintenance deps` on RFW → RFW-330 listed, 4 days, flagged — verified
+- [x] lists open critical tickets — `/greenberry:maintenance deps` on client project B → ACME-330 listed, 4 days, flagged — verified
 - [ ] critical ticket over 72h makes lane A urgent — needs an open ticket older than 72h in Jira — unverified
 ```
 

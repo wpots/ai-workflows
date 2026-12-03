@@ -55,11 +55,11 @@ and `self`, and no flag expands it).
   view DEV-690 --raw | jq 'keys'` → `expand`, `fields`, `id`, `key`, `self`, and
   `jira issue view --help` names no flag that expands the changelog.
 - The Phase 3b definitions against a real ticket: `listJiraIssueChangelogs` via
-  `executeRead` on RFW-297 (the CLI-first hook let the call through), status
+  `executeRead` on ACME-297 (the CLI-first hook let the call through), status
   items only, paged to `isLast`. Counted by hand with the runbook's rules: 2
   returns to In Progress, In Progress 19 working days (2026-08-13 → 09-09) and In
   Acceptance 14 working days (09-17 → 10-07) over five, not first time right.
-- The acceptance list against the same ticket: `jira issue view RFW-297 --raw`
+- The acceptance list against the same ticket: `jira issue view ACME-297 --raw`
   with jq over `.fields.comment.comments` shows three comments and none for the
   product owner, so the release lists it as "no comment for the product owner".
 - The validation suite (`scripts/validate-ai-instructions.sh`, run from the
@@ -76,7 +76,7 @@ and `self`, and no flag expands it).
 - No eval case exercises the `close-sprint` inputs or the changelog template,
   so the flow metrics have no eval coverage.
 - No live release or sprint close ran: both are checked against the runbooks'
-  text and the RFW-297 data above. A first release with a shipped ticket that
+  text and the ACME-297 data above. A first release with a shipped ticket that
   lacks the approval is the end-to-end check.
 
 ## Related

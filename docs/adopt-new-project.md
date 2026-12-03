@@ -11,7 +11,7 @@ Machine not set up yet? → [setup-machine.md](setup-machine.md).
 
 A production repo is created through GitLab's **Create from template** flow, from
 the `Project templates` group into the **client's group** — for example
-`greenberrynl/amsterdam-en-partners/iamsterdam-website`. The click-path with
+`greenberrynl/acme/acme-website`. The click-path with
 screenshots lives in Notion:
 [Nieuw Gitlab Project](https://app.notion.com/p/0682fe5062b84b5d9f5e5c1e049d06f7).
 

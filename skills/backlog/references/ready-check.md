@@ -84,7 +84,7 @@ One table, then the proposal:
 
 | Item | Verdict | Open points | Next step |
 | --- | --- | --- | --- |
-| `OBA-150-feat-share-vacancy.md` | not ready | PO question on expired vacancies | developer asks the PO |
-| `OBA-151-feat-vacancy-alert.md` | ready | — | confirm to flip |
+| `WEB-150-feat-share-vacancy.md` | not ready | PO question on expired vacancies | developer asks the PO |
+| `WEB-151-feat-vacancy-alert.md` | ready | — | confirm to flip |
 
-"Ready to flip: `OBA-151-feat-vacancy-alert.md`. Confirm?"
+"Ready to flip: `WEB-151-feat-vacancy-alert.md`. Confirm?"

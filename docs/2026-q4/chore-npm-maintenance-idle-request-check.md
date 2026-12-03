@@ -22,7 +22,7 @@ low
 "Behavioural changes need a measurement" in `npm-maintenance` counts `_rsc`
 requests in DevTools and compares the numbers with production. It has no
 pass/fail, and a headless run cannot carry it out, so the MR stays in Draft
-waiting for a human. The OBA prefetch-loop item measured the same thing headless,
+waiting for a human. The client project D prefetch-loop item measured the same thing headless,
 and it found a clear signature: in a loop, requests keep arriving in the last
 10 s of a 30 s idle window, and one URL is fetched more than twice. This item
 adds that check and the method.
@@ -88,8 +88,8 @@ in DevTools.
 
 ## Technical Notes
 
-**The signature, from OBA** (`docs/backlog/bug-collectie-link-prefetch-loop.md`
-in the OBA website repo, closed 2026-09-28). Headless Chrome counted `_rsc`
+**The signature, from client project D** (`docs/backlog/bug-collectie-link-prefetch-loop.md`
+in the client project D website repo, closed 2026-09-28). Headless Chrome counted `_rsc`
 requests over 30 s after load on `/nl`:
 
 | Run | Total | In the last 10 s | Worst URL |
@@ -101,16 +101,16 @@ requests over 30 s after load on `/nl`:
 The healthy run and the loop are far apart on both counts, so the check needs no
 tuning.
 
-**Be clear about what it catches.** The OBA loop itself was not caused by a
+**Be clear about what it catches.** The client project D loop itself was not caused by a
 bump. A missing `CATALOGUE_SOURCE` and a route shape set it off, so a check at
 bump time would not have found that loop. The check finds the same signature
 when a bump introduces it. That is the class behind the roughly 7× hosting cost
 after next 16.2.12 → 16.3.x (`references/risk-analysis.md`, opening paragraph).
 It also gives a human a ready method when the loop shows up some other way.
 
-**The OBA method to reuse.** `puppeteer-core` with `page.authenticate` for basic
+**The client project D method to reuse.** `puppeteer-core` with `page.authenticate` for basic
 auth, URLs filtered on `_rsc`, sampled every 5 s, and the last 10 s reported.
-Record each looping URL's status: OBA could not settle the cause because that
+Record each looping URL's status: client project D could not settle the cause because that
 status was missing.
 
 **Where it lands.**
@@ -152,4 +152,4 @@ output into `How to verify`. `node scripts/validate-skills.mjs` must pass.
 - [../../skills/npm-maintenance/SKILL.md](../../skills/npm-maintenance/SKILL.md)
 - [../../skills/npm-maintenance/references/risk-analysis.md](../../skills/npm-maintenance/references/risk-analysis.md)
 - [chore-dependency-checks-run-every-declared-script.md](chore-dependency-checks-run-every-declared-script.md)
-- OBA website repo: `docs/backlog/bug-collectie-link-prefetch-loop.md`, `docs/backlog/perf-search-link-prefetch-storm.md`
+- Client project D website repo: `docs/backlog/bug-collectie-link-prefetch-loop.md`, `docs/backlog/perf-search-link-prefetch-storm.md`

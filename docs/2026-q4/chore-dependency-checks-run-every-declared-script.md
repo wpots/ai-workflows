@@ -24,7 +24,7 @@ high
 `npm-maintenance` validated with a fixed list (lint, types, tests, build) and
 ran Storybook only "when the update can affect UI tooling". `dependency-hotfix`
 ran lint, type-check, tests and the production build. Projects declare more than
-that: innovatieroute has `ts-check`, `build-storybook` and `test:vrt`. Next 16.4
+that: client project C has `ts-check`, `build-storybook` and `test:vrt`. Next 16.4
 broke every Storybook story there, and nobody saw it for six days. Both skills
 now run every build and test script the project declares. Storybook runs when
 the project opts in, and its result never blocks.
@@ -72,7 +72,7 @@ and not days later.
 - The `npm-maintenance` summary and the hotfix plan's `Verified` line list every
   check with its result, skipped ones included.
 - Eval case `evals/npm-maintenance/npm-maintenance-5` covers the selection on
-  innovatieroute's `scripts` block, where Storybook is not opted in.
+  client project C's `scripts` block, where Storybook is not opted in.
   `npm-maintenance-6` covers an opted-in Storybook build that fails without
   blocking.
 - A changelog fragment `changelog.d/changed.dependency-checks-every-declared-script.md`.
@@ -87,7 +87,7 @@ and not days later.
 
 ## Technical Notes
 
-**What happened in innovatieroute** (`origin/development`, read 2026-10-21):
+**What happened in client project C** (`origin/development`, read 2026-10-21):
 
 | When | Commit or MR | `next` in the lockfile |
 | --- | --- | --- |
@@ -116,7 +116,7 @@ be non-blocking (`allow_failure: true`), and the skills run the same check
 locally.
 
 **Pre-existing failures are real.** !927's visual regression run had 2
-failures out of 323, and both came from VIG-1083 (`c3be5d3e`), not from Next
+failures out of 323, and both came from ACME-1083 (`c3be5d3e`), not from Next
 16.4. Without the rerun on the target branch, the bump would have taken the
 blame for them.
 
@@ -144,4 +144,4 @@ every declared check, not CI's subset, so this item leaves `run-checks` alone.
 - [../../skills/run-checks/SKILL.md](../../skills/run-checks/SKILL.md)
 - [feat-maintenance-declared-checks-ci-skips.md](feat-maintenance-declared-checks-ci-skips.md)
 - [chore-dependency-hotfix-release-age-gate.md](chore-dependency-hotfix-release-age-gate.md)
-- [innovatieroute!927](https://gitlab.com/greenberrynl/rijksoverheid/ministerie-van-volksgezondheid-welzijn-en-sport/innovatieroute/-/merge_requests/927)
+- Client project C!927

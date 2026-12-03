@@ -4,7 +4,7 @@
 
 in-progress
 
-**Pilot running on RFW (`greenberrynl/refugeework/website`) since 2026-10-13;
+**Pilot running on client project B since 2026-10-13;
 the four weeks end on 2026-11-10.** The maintainer switched on automatic
 reviews. Checked through the API on 2026-10-13:
 - `auto_duo_code_review_enabled`, `duo_remote_flows_enabled`,
@@ -20,17 +20,17 @@ State on 2026-10-14:
   project existed. Count threads opened before this moment as "without
   instructions", and later ones as "with instructions".
 - **Duo reviewer username: `GitLabDuo`.** The count filters on it. The smoke
-  test passed on RFW !529 (2026-10-13, 14:46 UTC, without instructions). The
+  test passed on client project B !529 (2026-10-13, 14:46 UTC, without instructions). The
   review left one summary note, which is not resolvable and not counted, and
   one diff thread (`as const` for `COVER_IMAGE_MIME_TYPES`), which is the first
   counted thread. !527 and !528 got no Duo review.
 - **Fix pipeline flow on since 2026-10-13, 16:26 UTC.** It is enabled at group
   level, and GitLab auto-provisioned the service account
   `duo-fix-ci-cd-pipeline-greenberry`.
-- **A competing AI reviewer is waiting.** RFW !383 (sander.bruggeman,
+- **A competing AI reviewer is waiting.** client project B !383 (sander.bruggeman,
   2026-07-22, idle since) adds an AI review job through OpenRouter. Keep it
   unmerged until 2026-11-10, so that only one AI reviewer comments.
-- **RFW is also the CI v4 canary** (`ci-components` DEV-659). Expect pipeline
+- **Client project B is also the CI v4 canary** (`ci-components` DEV-659). Expect pipeline
   changes during the pilot. Note them when judging the Fix pipeline flow.
 
 State on 2026-10-20:
@@ -52,7 +52,7 @@ State on 2026-10-20:
   asserting how a language behaves, skip the wording of an accurate comment and
   annotation preferences, do not propose hardening, and answer a clean MR with
   "No findings." only.
-- **Interim count on RFW, 2026-10-13 to 2026-10-20** (all MRs labelled
+- **Interim count on client project B, 2026-10-13 to 2026-10-20** (all MRs labelled
   `ai:agent-authored` except !537, so most had a local review first):
   4 threads. 2 led to a change: !529 (`as const`, a nit) and !535 (indexing
   after `isObject`). 2 are open on !483: a try/catch that logs and continues,
@@ -61,16 +61,16 @@ State on 2026-10-20:
   posted "Nice work! :tada:" with praise bullets plus an approval. The
   follow-up notes on !529 contradict each other on whether `as const` was
   applied.
-- **iAmsterdam, outside this spike, for reference.** Automatic reviews are on
-  for `amsterdam-en-partners/iamsterdam-website` and `webflow/klimaatweek-api`.
-  On iAmsterdam (MRs written by people, so without a local review), 8 threads
+- **Client project E, outside this spike, for reference.** Automatic reviews are on
+  for two other client projects.
+  On client project E (MRs written by people, so without a local review), 8 threads
   from 2026-10-14 to 2026-10-20: 2 led to a change, both on !1701 (`months:
   null` broke the free-months label, a bug that predates the MR; missing story
   tests). 2 were wrong: !1702 reported `package-lock.json` missing from the
   diff and requested changes on a critical update, and !1700 called `0` falsy
   in Sass. 4 were resolved without a change (!1699 ×3, the !1701 locale nit).
 - **Settings drift, unexplained.** `auto_duo_code_review_enabled` reads `false`
-  on RFW and on the group, yet the RFW audit log shows a Duo Code Review session
+  on client project B and on the group, yet the client project B audit log shows a Duo Code Review session
   on every MR through 2026-10-20 and no settings event since 2026-10-13.
 
 Filed 2026-10-08 from the October 2026 stack review (task T5, re-scoped from
@@ -100,7 +100,7 @@ place next to the local `code-review` skill, so that we do not build a second on
 ## Acceptance Criteria
 
 - One client project is named and the flow is enabled for it (a GitLab setting,
-  done by the maintainer). Done 2026-10-13: RFW, with automatic reviews.
+  done by the maintainer). Done 2026-10-13: client project B, with automatic reviews.
 - The review lenses from `skills/code-review` reach the flow through
   group-level review instructions: `.gitlab/duo/mr-review-instructions.yaml` in
   [`greenberrynl/duo-review-instructions`](https://gitlab.com/greenberrynl/duo-review-instructions),
@@ -127,7 +127,7 @@ place next to the local `code-review` skill, so that we do not build a second on
 
 ## Metric and threshold
 
-**Metric.** The unit is one resolvable thread that `GitLabDuo` opens on an RFW
+**Metric.** The unit is one resolvable thread that `GitLabDuo` opens on a client project B
 MR between 2026-10-13 and 2026-11-10. The review's summary note is not
 resolvable and does not count.
 - **Led to a change:** a commit pushed to the MR after the comment changes the
@@ -234,9 +234,8 @@ here is half of that skill's reopen condition (`docs/pipeline-map.md`, gap 3).
 
 ## Related
 
-- Pilot project: https://gitlab.com/greenberrynl/refugeework/website
-- The competing AI review job:
-  https://gitlab.com/greenberrynl/refugeework/website/-/merge_requests/383
+- Pilot project: client project B
+- The competing AI review job: client project B !383
 - [../../skills/code-review/SKILL.md](../../skills/code-review/SKILL.md)
 - https://docs.gitlab.com/user/duo_agent_platform/flows/foundational_flows/code_review/
 - Anthropic on its own review loop (comment buckets, round cap, pre-existing

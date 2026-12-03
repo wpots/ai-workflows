@@ -27,7 +27,7 @@ SVG". On 2026-10-21 a reachability call went wrong in exactly that way.
 - The advisory itself describes a memory bug in sharp/libvips that allows RCE
   when Next runs on glibc-based Linux. The condition is a sharp version below
   `0.35.5`.
-- innovatieroute's production lockfile has sharp `0.35.3`, plus `0.34.5` nested
+- Client project C's production lockfile has sharp `0.35.3`, plus `0.34.5` nested
   under `next`.
 - A grep for `dangerouslyAllowSVG` produced "probably not reachable" for a
   critical RCE that may well be reachable.
@@ -98,7 +98,7 @@ running on production.
 - Its workaround: sharp `>= 0.35.5`.
 - Affected: `>= 10.0.0 <= 15.5.27` (fixed in 15.5.28) and `> 16.0.0 <= 16.4.0`
   (fixed in 16.4.1).
-- innovatieroute `main`: `node_modules/sharp` is `0.35.3`, and
+- Client project C `main`: `node_modules/sharp` is `0.35.3`, and
   `node_modules/next/node_modules/sharp` is `0.34.5`.
 - `next.config.js` sets `images.loader: "custom"` with a `loaderFile`. Whether
   `/_next/image` stays reachable from outside with a custom loader was not

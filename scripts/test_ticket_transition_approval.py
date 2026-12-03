@@ -31,7 +31,7 @@ def bash(command: str) -> dict[str, object]:
 
 
 def connector(tool_name: str) -> dict[str, object]:
-    return {"tool_name": tool_name, "tool_input": {"issueIdOrKey": "RFW-1"}}
+    return {"tool_name": tool_name, "tool_input": {"issueIdOrKey": "ACME-1"}}
 
 
 class TicketTransitionApprovalTests(unittest.TestCase):
@@ -46,24 +46,24 @@ class TicketTransitionApprovalTests(unittest.TestCase):
 
     def test_jira_issue_move_and_aliases_ask(self) -> None:
         for command in (
-            'jira issue move RFW-1 "Done"',
-            'jira issue move RFW-1 "In Review" --comment "deployed"',
-            "jira issue transition RFW-1 Done",
-            "jira issues mv RFW-1 Done",
-            "jira -p RFW issue move RFW-1 Done",
-            "jira issue --project RFW move RFW-1 Done",
-            "/opt/homebrew/bin/jira issue move RFW-1 Done",
+            'jira issue move ACME-1 "Done"',
+            'jira issue move ACME-1 "In Review" --comment "deployed"',
+            "jira issue transition ACME-1 Done",
+            "jira issues mv ACME-1 Done",
+            "jira -p ACME issue move ACME-1 Done",
+            "jira issue --project ACME move ACME-1 Done",
+            "/opt/homebrew/bin/jira issue move ACME-1 Done",
         ):
             with self.subTest(command=command):
                 self.assert_asks(bash(command))
 
     def test_wrapped_and_chained_moves_ask(self) -> None:
         for command in (
-            'JIRA_API_TOKEN="$(security find-generic-password -a "$USER" -s JIRA_API_TOKEN -w)" jira issue move RFW-1 Done',
-            "cd app && jira issue move RFW-1 Done",
-            "bash -lc 'jira issue move RFW-1 Done'",
-            "echo RFW-1 | xargs -I{} jira issue move {} Done",
-            "env JIRA_CONFIG_FILE=/tmp/c.yml jira issue move RFW-1 Done",
+            'JIRA_API_TOKEN="$(security find-generic-password -a "$USER" -s JIRA_API_TOKEN -w)" jira issue move ACME-1 Done',
+            "cd app && jira issue move ACME-1 Done",
+            "bash -lc 'jira issue move ACME-1 Done'",
+            "echo ACME-1 | xargs -I{} jira issue move {} Done",
+            "env JIRA_CONFIG_FILE=/tmp/c.yml jira issue move ACME-1 Done",
         ):
             with self.subTest(command=command):
                 self.assert_asks(bash(command))
@@ -79,15 +79,15 @@ class TicketTransitionApprovalTests(unittest.TestCase):
 
     def test_reads_and_other_writes_do_not_ask(self) -> None:
         for command in (
-            "jira issue view RFW-1 --plain --comments 10",
+            "jira issue view ACME-1 --plain --comments 10",
             "jira issue list --jql 'status = \"Done\"' --plain",
-            "jira issue edit RFW-1 --label v1.2.0 --no-input",
-            "jira issue comment add RFW-1 -T comment.md --no-input",
+            "jira issue edit ACME-1 --label v1.2.0 --no-input",
+            "jira issue comment add ACME-1 -T comment.md --no-input",
             "jira -p move issue list",
             "jira sprint list --plain",
             'rg -n "jira issue move" skills',
             'git commit -m "docs: jira issue move only on a go"',
-            'printf "jira issue move RFW-1 Done"',
+            'printf "jira issue move ACME-1 Done"',
         ):
             with self.subTest(command=command):
                 self.assertIsNone(guard_output(bash(command)))

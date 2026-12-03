@@ -161,8 +161,8 @@ Notes         skills/release-notes, v1.1.2..v1.2.0, product owner, Dutch
 Live mail     reply in the same thread, overview from the notes
 Slack         #<channel>: start message, live reply in the thread
 Scanner       reply "patched" in the dependency-scan thread of 20 Oct (payload 3.86.0 → 3.90.2), or "not listed"
-Tracker       fixVersion v1.2.0 on 11 tickets, 2 of them partial (RFW-295 MR still open, RFW-292 open PO question) · status read back after the deploy, no transitions · open, no version: RFW-301 (MR only)
-Acceptance    no PO approval on 3 shipped tickets: RFW-297 (no comment for the PO), RFW-295 (no reply yet), RFW-288 (unclear: "akkoord, maar …") · reported, the release goes on
+Tracker       fixVersion v1.2.0 on 11 tickets, 2 of them partial (ACME-295 MR still open, ACME-292 open PO question) · status read back after the deploy, no transitions · open, no version: ACME-301 (MR only)
+Acceptance    no PO approval on 3 shipped tickets: ACME-297 (no comment for the PO), ACME-295 (no reply yet), ACME-288 (unclear: "akkoord, maar …") · reported, the release goes on
 Housekeeping  support-2026-09 not closed yet → close-sprint after this run · stale branches listed at the end
 ```
 
@@ -240,7 +240,7 @@ Classify every key from the scope before writing anything:
 | Evidence | Class | Write |
 | --- | --- | --- |
 | key in a commit subject or squash commit, or in a merged MR's title or source branch in the range | shipped | version |
-| key only in an MR description, as context ("anonymisation is RFW-218") | context | nothing |
+| key only in an MR description, as context ("anonymisation is ACME-218") | context | nothing |
 | shipped, and also an open MR still carries the key, or the PO reported it still reproducible after the merge, or a PO question in the comments is unanswered | partial | version, like `shipped` — report it with the reason |
 | an open MR carries the key and no commit or merged MR in the range does | open | nothing — report it with the open MR |
 

@@ -55,7 +55,7 @@ jira issue create -p <KEY> -t Task -l maintenance:critical -s "<summary>" -T <bo
 
 Greenberry's Jira automation creates one ticket per project per quarter: type
 Task, label `maintenance:periodical`, and the quarter in the summary, such as
-"Refugeework onderhoud Q4-2026".
+"Acme onderhoud Q4-2026".
 
 ```sh
 jira issue list -p <KEY> -q 'labels = "maintenance:periodical"' --order-by created --plain --columns key,type,status,summary,created
@@ -69,18 +69,18 @@ own project filter and ordering, so put the sort in `--order-by`; an
 
 ## Link the MR
 
-Follow the project's ticket convention. In RefugeeWork the title starts with
+Follow the project's ticket convention. In Acme the title starts with
 the key; the integration reads that.
 
-- **Critical:** `RFW-325: fix(deps): …`, and the description starts with
-  `Closes RFW-325`. Add a remote link on the ticket:
+- **Critical:** `ACME-325: fix(deps): …`, and the description starts with
+  `Closes ACME-325`. Add a remote link on the ticket:
   `jira issue link remote <KEY> <MR URL> "MR !<iid>: <title>"`. The
   integration moves the ticket when the MR merges, but not a ticket created
   after its MR merged. Report that one in the recap with its status; move it
   only when the user asks and gives a go on that key
   (`skills/service-cli` § Ticket status).
-- **Regular maintenance:** `RFW-319: chore(deps): …`, and the description
-  starts with `Part of RFW-319`. Never `Closes`, `Fixes` or `Resolves`: the
+- **Regular maintenance:** `ACME-319: chore(deps): …`, and the description
+  starts with `Part of ACME-319`. Never `Closes`, `Fixes` or `Resolves`: the
   integration would close the quarter's ticket on merge. Add no remote link,
   because that is a change to the quarter's ticket.
 

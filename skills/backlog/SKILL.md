@@ -148,7 +148,7 @@ and aligning them afterwards means rewriting every file.
 ## Ready check
 
 Workflow step 12 runs it on the items just written. When the user asks whether
-an item is ready — or a set: a sprint's items, every `draft` item ("is OBA-150
+an item is ready — or a set: a sprint's items, every `draft` item ("is WEB-150
 ready", "check readiness", "check de sprint") — follow
 `references/ready-check.md` as well. It holds each item against the Definition
 of Ready in `rules/backlog.md`, puts open product questions to the developer one

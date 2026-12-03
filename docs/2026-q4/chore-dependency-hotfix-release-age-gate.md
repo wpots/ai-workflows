@@ -19,7 +19,7 @@ medium
 
 ## Summary
 
-unicore-template v4 and Trimbos set `minimumReleaseAge: 1440` in
+unicore-template v4 and client project A set `minimumReleaseAge: 1440` in
 `pnpm-workspace.yaml`. pnpm then refuses any version younger than a day, even
 when the version is named exactly. A critical fix is usually hours old: Next
 16.4.1 was published three minutes before its two critical advisories.

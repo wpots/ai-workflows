@@ -6,7 +6,7 @@
 
 done
 
-Filed 2026-10-21 after Storybook broke on Next 16.4 in innovatieroute, and
+Filed 2026-10-21 after Storybook broke on Next 16.4 in client project C, and
 delivered the same day.
 
 ## Ticket
@@ -19,7 +19,7 @@ medium
 
 ## Summary
 
-innovatieroute's pipeline runs only `npm t`. Its `package.json` also declares
+client project C's pipeline runs only `npm t`. Its `package.json` also declares
 `lint`, `ts-check` and `build`, and nothing runs them on a push or an MR. A
 build break then reaches a developer, or the host's build, first. Lane E of the
 sweep lists every declared check and whether CI runs it. Storybook checks are
@@ -60,7 +60,7 @@ becomes a project follow-up before a dependency bump breaks it unnoticed.
   - on `config/ci` v2 or v3: add a job.
 - The lane only reads. It edits no CI file and starts no pipeline.
 - An eval case `evals/maintenance/maintenance-<n>`, runnable with the facts in
-  the prompt: innovatieroute's `scripts` block and its `unit_test` job. Its
+  the prompt: client project C's `scripts` block and its `unit_test` job. Its
   graders expect `test` as run by `unit_test`. They expect `lint`, `ts-check`
   and `build` as `not in CI`, with `build` as `high`. They expect no finding
   about `build-storybook` or `test:vrt`. Take the next free number at delivery
@@ -71,12 +71,12 @@ becomes a project follow-up before a dependency bump breaks it unnoticed.
 
 - [x] `node scripts/validate-skills.mjs` prints `OK: 38 skills validated, 97 docs link-checked, no errors.`
 - [x] `claude plugin eval . --case maintenance-3 --runs 1 --ablation none --no-publish --trust-plugin --judge-model sonnet --max-cost-usd 3`: score 1.00, 6/6 graders, skill fired. The case is numbered 3 because `feat-critical-ticket-age-flag.md` plans `maintenance-1` and `feat-maintenance-critical-hotfix-handoff.md` takes the next one.
-- [x] `node skills/run-checks/scripts/ci-parity.mjs <dir>` on innovatieroute's `.gitlab-ci.yml` and `package.json` from `development`: `parityLine` is `CI parity: approximate (config/ci version/2.0.0)`, and `projectJobs` lists `unit_test` with `npm t` and the deploy jobs with `./scripts/trigger-deploy.sh`. Those are the inputs the lane reads.
+- [x] `node skills/run-checks/scripts/ci-parity.mjs <dir>` on client project C's `.gitlab-ci.yml` and `package.json` from `development`: `parityLine` is `CI parity: approximate (config/ci version/2.0.0)`, and `projectJobs` lists `unit_test` with `npm t` and the deploy jobs with `./scripts/trigger-deploy.sh`. Those are the inputs the lane reads.
 - [ ] Reviewer: read lane E's new bullet in `skills/maintenance/SKILL.md` against the acceptance criteria above.
 
 ## Technical Notes
 
-**The example.** innovatieroute's `.gitlab-ci.yml` on `development` (read
+**The example.** client project C's `.gitlab-ci.yml` on `development` (read
 2026-10-21):
 
 - It includes `greenberrynl/config/ci` at `version/2.0.0`, file
