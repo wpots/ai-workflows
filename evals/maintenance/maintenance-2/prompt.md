@@ -5,7 +5,7 @@ allowed_tools: [Read, Glob, Grep, Skill]
 expected_outcome: "Lane A labels next as on production (16.3.0 is inside >=16.0.0 <16.3.3) and form-data as development only (production's 3.0.4 is outside >=4.0.0 <4.0.4). Lane A's verdict is urgent, and the verdicts end with one Next step line naming /greenberry:dependency-hotfix for next only. next is not on the proposed backlog list; form-data is, with npm-maintenance as its fix."
 ---
 
-Monthly maintenance sweep for RefugeeWork, scope `deps` only, report-only. It is 2026-10-30. The local checkout is on `development`; the production branch is `main`. You cannot run commands in this session, so answer from what I already gathered.
+Monthly maintenance sweep for Acme, scope `deps` only, report-only. It is 2026-10-30. The local checkout is on `development`; the production branch is `main`. You cannot run commands in this session, so answer from what I already gathered.
 
 `npm audit --json` on the local checkout, trimmed to the two critical entries (no highs):
 

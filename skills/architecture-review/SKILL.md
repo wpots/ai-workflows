@@ -182,7 +182,7 @@ Tax calculation performed inline inside JSX.
 Fix: Extract to src/hooks/useOrderTotal.ts.
 
 ### Known (tracked in docs/architecture.md)
-- Loader/vendor import boundary is warn-level, not error → RFW-241
+- Loader/vendor import boundary is warn-level, not error → ACME-241
 - `workers/` unmapped since the queue migration → docs/todo/queue-layering.md
 
 ### Summary

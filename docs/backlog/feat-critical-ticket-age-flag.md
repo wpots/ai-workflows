@@ -91,7 +91,7 @@ The sort goes in `--order-by`; an `ORDER BY` inside `-q` fails with a 400.
 **The Jira key.**
 
 - `maintenance` runs inside one project. Take the key from the ticket
-  convention in `CONVENTIONS.md` or from recent MR titles (`RFW-325: …`).
+  convention in `CONVENTIONS.md` or from recent MR titles (`ACME-325: …`).
   When neither shows it, ask.
 - `greenberry-maintenance` already reads the Notion register. Use each row's
   `Jira key` property; gb-dashboard's endpoint reads the same property. Query
@@ -121,7 +121,7 @@ includes the other GitLab projects too.
   POST creates a ticket. The skill's "Grenzen" already forbids starting
   external tickets; reads are allowed.
 - An eval case `evals/maintenance/maintenance-1`, runnable with the facts in
-  the prompt (Jira project RFW with RFW-330, `maintenance:critical`, Open,
+  the prompt (Jira project client project B with ACME-330, `maintenance:critical`, Open,
   created four days before the run). It expects the flag and `urgent`. Follow
   `evals/README.md`.
 - A changelog fragment `changelog.d/added.critical-ticket-age-flag.md`,

@@ -119,8 +119,8 @@ On a feature branch already: continue to Phase 1 using that branch name.
 
 1. **Propose a fork name**: `<base-env>-<branch-name>`, lowercased. DatoCMS
    environment IDs allow only lowercase letters, numbers, and hyphens — convert
-   the branch name, do not pass it through as-is (`VIG-997-multi-cms` →
-   `development-vig-997-multi-cms`). Offer the derived name as the recommended
+   the branch name, do not pass it through as-is (`ACME-997-multi-cms` →
+   `development-acme-997-multi-cms`). Offer the derived name as the recommended
    AskUserQuestion option, with a custom name as the alternative.
 
 2. **Fork it**:
@@ -152,7 +152,7 @@ On a feature branch already: continue to Phase 1 using that branch name.
    delete the state file.
 
 3. **Name the migration**: strip the ticket key from the branch and camelCase
-   the rest (`VIG-997-multi-cms` → `multiCms`). The CLI prepends a timestamp.
+   the rest (`ACME-997-multi-cms` → `multiCms`). The CLI prepends a timestamp.
    Offer the derived name plus a custom option.
 
 4. **Generate**:

@@ -2,7 +2,7 @@
 
 The model for projects whose tasks carry a `schedule` and that run on more than
 one instance, or on a single instance that every deploy replaces. Lifted from
-the RefugeeWork website (Payload 3.85, Clever Cloud, September 2026) and
+a client website (Payload 3.85, Clever Cloud, September 2026) and
 generalised; the queue is called `nightly` here because that is what it was.
 
 ```

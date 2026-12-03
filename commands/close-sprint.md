@@ -28,7 +28,7 @@ Ask the user at start:
 1. Sprint name or id (e.g. `Sprint 2`) — or, in support mode, the month to
    close (e.g. `2026-08`; default: the previous calendar month).
 2. Assignee email (default: the configured Jira user, verify with `jira me`).
-3. Jira project key (infer from existing backlog filenames, e.g. `RFW`).
+3. Jira project key (infer from existing backlog filenames, e.g. `ACME`).
 4. Flow metrics: yes or no (default no). Yes adds a `## Flow` section to the
    changelog (Phase 3b).
 
@@ -128,10 +128,10 @@ jira sprint list --state active --plain
 # Tickets in the target sprint on the user's name
 jira issue list --plain --no-truncate \
   -a "<assignee-email>" \
-  --jql 'sprint = "Sprint 2" AND project = RFW'
+  --jql 'sprint = "Sprint 2" AND project = ACME'
 
 # Per-ticket detail (assignee, status, summary, links)
-jira issue view RFW-XX --plain
+jira issue view ACME-XX --plain
 ```
 
 Without the CLI, query the same set by JQL through the connector and request
@@ -151,7 +151,7 @@ For each ticket:
    ```bash
    git log --all -E --grep="<TICKET>([^0-9]|$)" --format="%h %s %an <%ae>"
    ```
-   The trailing group keeps `RFW-29` from matching `RFW-291`. Never write the
+   The trailing group keeps `ACME-29` from matching `ACME-291`. Never write the
    boundary as `\b`: git's regex has no word boundary on macOS, and the search
    then finds nothing without an error.
 3. Note PR / branch existence if discoverable.
@@ -508,7 +508,7 @@ For every remaining local branch:
 - `merged-stale` — merged into `development` and last commit > 14 days ago.
   Safe-delete candidate.
 - `delivered-this-sprint` — matches a ticket in the changelog (e.g.
-  `feature/RFW-52-*`). Safe-delete candidate once the user confirms the PR
+  `feature/ACME-52-*`). Safe-delete candidate once the user confirms the PR
   is closed/merged.
 - `spillover-active` — matches a ticket in the gaps document. **Keep.**
 - `unmerged-old` — not merged, last commit > 30 days ago. Flag for user
@@ -592,8 +592,8 @@ changelogs.
 
 | Ticket  | Wat                                              | Bewijs            | Status        |
 | ------- | ------------------------------------------------ | ----------------- | ------------- |
-| RFW-134 | Onboarding-stap "Opleiding" incl. datumvalidatie | `51445485`        | In Acceptance |
-| RFW-222 | robots.ts sluit privé-routes uit                 | `5a2fdca6` / !329 | Done          |
+| ACME-134 | Onboarding-stap "Opleiding" incl. datumvalidatie | `51445485`        | In Acceptance |
+| ACME-222 | robots.ts sluit privé-routes uit                 | `5a2fdca6` / !329 | Done          |
 
 ## Ticketloos opgeleverd
 
@@ -603,21 +603,21 @@ changelogs.
 
 ## Afwijkingen & vervolg
 
-- RFW-M: partieel — `priority`-prop bestaat, geen call-site gebruikt hem.
+- ACME-M: partieel — `priority`-prop bestaat, geen call-site gebruikt hem.
 
 ## Flow
 
 | Ticket  | Terug naar In Progress | Langer dan 5 werkdagen        | First time right |
 | ------- | ---------------------- | ----------------------------- | ---------------- |
-| RFW-134 | 0                      | —                             | ja               |
-| RFW-297 | 2                      | In Progress 19, Acceptatie 14 | nee              |
+| ACME-134 | 0                      | —                             | ja               |
+| ACME-297 | 2                      | In Progress 19, Acceptatie 14 | nee              |
 
 First time right: 4 van 6 geteste tickets; 3 keer terug naar In Progress.
 
 ## Verantwoording
 
-- RFW-30, RFW-59, … (16 st.): al gerapporteerd in sprint <N-1>, niet herhaald.
-- RFW-197/198: Done zonder commit — bevestigd niet-code (dashboard-config).
+- ACME-30, ACME-59, … (16 st.): al gerapporteerd in sprint <N-1>, niet herhaald.
+- ACME-197/198: Done zonder commit — bevestigd niet-code (dashboard-config).
 
 ## Review evidence
 

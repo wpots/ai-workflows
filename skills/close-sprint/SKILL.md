@@ -112,7 +112,7 @@ Phase 1**, not at the first write, after the analysis is already done:
   close (e.g. `2026-08`; default: the previous calendar month), or the quarter
   (e.g. `2026-q4`) in a repo that files by quarter
 - Assignee email (default: configured tracker user, verify with `jira me`)
-- Issue-tracker project key (infer from filenames, e.g. `RFW`)
+- Issue-tracker project key (infer from filenames, e.g. `ACME`)
 - Flow metrics: yes or no (default no) — returns from test, long stays and
   first time right per ticket, from the status history (runbook Phase 3b),
   which only the connector reads: the CLI has no changelog

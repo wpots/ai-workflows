@@ -154,7 +154,7 @@ this repo and is always available as a last resort.
 ### 6. Generate PR Content
 
 **Ticket link.** Extract a tracker ticket from the branch name with the regex
-`^([A-Z]+-[0-9]+)` (e.g. `EZODKO-317-diverge-model` → `EZODKO-317`). Resolve
+`^([A-Z]+-[0-9]+)` (e.g. `ACME-317-diverge-model` → `ACME-317`). Resolve
 the tracker base URL from project config — a project-local skill's "Project
 facts" block, `AI-WORKFLOWS.md`, or the project `CLAUDE.md` (e.g.
 `https://<org>.atlassian.net/browse/`). When both are found, prefix the title

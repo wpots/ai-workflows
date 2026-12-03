@@ -478,7 +478,7 @@ Ordered by how often they bite. Each is filed as a backlog item.
 | --- | --- | --- | --- |
 | 1 | ~~`skills/create-pr` runs no self-review before the push~~ | Delivered 2026-10-21: pre-flight step 6 runs `skills/code-review` once before the first push, since 2026-10-31 in a subagent that gets none of the session's reasoning; `[correctness]` and `[security]` findings stop the flow until fixed or waived, the rest go into the MR description | delivered |
 | 2 | No requirements snapshot pinned per branch, so no check that the ticket still says what it said when work started | AC changed or a comment moved the scope, and the MR silently misses it — and a gate that reads live Jira is not reproducible | parked, not filed: reopen on the first MR that missed a criterion changed after work started. The earlier spec, `feat-ticket-drift-check.md`, was removed on 2026-10-13 and is in git history |
-| 3 | ~~No surface triages a failing pipeline~~ | Covered since 2026-10-15 by the platform: GitLab's Fix pipeline flow, with prevention in `skills/run-checks`, which runs the CI v4 `verify` list locally (gap 5). On RFW 2 of 99 MR pipelines failed in a month, and no failure was seen to recur | Our own triage skill is superseded, not filed. Reopen it as a new item when the review-flow pilot finds the Fix pipeline flow not worth using **and** failed MR pipelines run above about 10% a month or one failure is shown to recur. Its earlier spec, the pipeline-triage backlog item, is in git history once the release archives it |
+| 3 | ~~No surface triages a failing pipeline~~ | Covered since 2026-10-15 by the platform: GitLab's Fix pipeline flow, with prevention in `skills/run-checks`, which runs the CI v4 `verify` list locally (gap 5). On ACME 2 of 99 MR pipelines failed in a month, and no failure was seen to recur | Our own triage skill is superseded, not filed. Reopen it as a new item when the review-flow pilot finds the Fix pipeline flow not worth using **and** failed MR pipelines run above about 10% a month or one failure is shown to recur. Its earlier spec, the pipeline-triage backlog item, is in git history once the release archives it |
 | 4 | ~~`skills/watch-mrs` reports merge status, not pipeline detail, and hands off to nothing~~ | Delivered 2026-07-29: the watcher tracks pipeline transitions, names the failing job/stage, offers triage, and hands merges to `skills/mr-merged` | delivered |
 | 5 | ~~The local check sweep is not derived from the CI job list~~ | Delivered 2026-10-21 for CI v4: `skills/run-checks` runs exactly the `verify` job's `scripts` list and reports `CI parity: exact`. Projects still on `config/ci` keep the convention sweep, labelled approximate | delivered for CI v4; `config/ci` v2/v3 stays approximate by design |
 | 6 | ~~Nothing happens after merge~~ | Delivered 2026-07-29: `skills/mr-merged` closes out board, PO handoff, ticket proposal, and cleanup | delivered |
@@ -501,7 +501,7 @@ recorded here instead of filed as a feature.
 **Build order.** Cheapest-first applies to closing gaps too, not only to running gates.
 The items that bite weekly are the ones where a human has to remember a mechanism:
 1, 5 and 9, plus the scheduling gap — each is a hook or a CI job rather than a new
-concept. Item 3 turned out not to bite (2 failed MR pipelines in a month on RFW), and
+concept. Item 3 turned out not to bite (2 failed MR pipelines in a month on ACME), and
 the platform covers it. Item 12 comes with them, because every later change to a skill is unprotected
 until it exists. Item 10 follows in its evidence form.
 

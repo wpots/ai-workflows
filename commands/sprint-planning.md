@@ -39,7 +39,7 @@ Ask the user at start (one question at a time):
 1. Target sprint name or id (e.g. `Sprint 8`) — the sprint being planned.
 2. Assignee email — whose tickets to plan in detail (default: the configured
    tracker user; verify with `jira me`).
-3. Tracker project key (infer from backlog filenames, e.g. `RFW`).
+3. Tracker project key (infer from backlog filenames, e.g. `ACME`).
 4. The just-closed sprint's gaps document (default: `docs/sprint-<N-1>-gaps.md`)
    and changelog (`docs/sprint-<N-1>-changelog.md`) — the spillover and velocity
    source. If `close-sprint` has not run yet, say so and offer to run it first;
@@ -89,13 +89,13 @@ user's name (to plan in detail). With the CLI:
 jira sprint list --plain                          # confirm the target sprint name
 # whole sprint — for the dependency picture
 jira issue list --plain --no-truncate \
-  --jql 'sprint = "Sprint 8" AND project = RFW'
+  --jql 'sprint = "Sprint 8" AND project = ACME'
 # the user's own tickets — planned in detail
 jira issue list --plain --no-truncate \
   -a "<assignee-email>" \
-  --jql 'sprint = "Sprint 8" AND project = RFW'
-jira issue view RFW-XX --plain                    # per-ticket: AC, links, parent
-jira issue view RFW-XX --raw                      # issue type, parent, Flagged, story points
+  --jql 'sprint = "Sprint 8" AND project = ACME'
+jira issue view ACME-XX --plain                    # per-ticket: AC, links, parent
+jira issue view ACME-XX --raw                      # issue type, parent, Flagged, story points
 ```
 
 Without the CLI, query the same JQL through the connector and request status,
@@ -256,7 +256,7 @@ Skeletons for both output docs live at
   their restpoints in the `Remaining` column.
 - **Unsized → refinement** — directly under the planned-tickets table, one
   reference line naming the unsized tickets and pointing to the refinement doc,
-  e.g. `De N ongeschatte sprint-tickets (RFW-248, …) staan met
+  e.g. `De N ongeschatte sprint-tickets (ACME-248, …) staan met
   SP-voorstel in docs/sprint-<N>-refinement.md.` No SP, no row — just the
   pointer, so the reader knows where that scope went.
 - **Dependency map** — internal ordering constraints and external blockers

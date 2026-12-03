@@ -40,7 +40,7 @@ doubt.
 - A skill reads the status back. When the ticket is not where the handoff puts
   it, the recap names the move as the assignee's action — key, current and
   target status, and the ticket link:
-  `RFW-288: In Progress → In Test — https://<site>.atlassian.net/browse/RFW-288`.
+  `ACME-288: In Progress → In Test — https://<site>.atlassian.net/browse/ACME-288`.
 - The skill does not offer to make the move. The one exception, a move the
   user asks for with a go per ticket, and the hook that enforces it are in
   `skills/service-cli` § Ticket status.

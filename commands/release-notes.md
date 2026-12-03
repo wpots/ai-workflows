@@ -43,7 +43,7 @@ repo answers it:
    only a product owner acts on.
 4. **Language** — the customer's. Default Dutch; the project's `CONVENTIONS.md`
    may name another.
-5. **Tracker project key** — infer from backlog filenames (e.g. `RFW`).
+5. **Tracker project key** — infer from backlog filenames (e.g. `ACME`).
 
 ## Phase 0 — Sources, in order of trust
 
@@ -223,8 +223,8 @@ Regulier onderhoud door Greenberry, geen aangevraagde wijziging of bug.
 
 | Regel | Ticket |
 | --- | --- |
-| Zoekresultaten tonen per titel of hij nu aanwezig is in een vestiging | OBA-120, OBA-123 |
-| Uitgebreid zoeken heeft een leeftijdskeuze en een jaartalbereik | OBA-124 |
-| De koppeling met het bibliotheeksysteem is extra beveiligd | OBA-119, OBA-140 |
+| Zoekresultaten tonen per titel of hij nu aanwezig is in een vestiging | WEB-120, WEB-123 |
+| Uitgebreid zoeken heeft een leeftijdskeuze en een jaartalbereik | WEB-124 |
+| De koppeling met het bibliotheeksysteem is extra beveiligd | WEB-119, WEB-140 |
 | De website draait op de nieuwste veilige versie van het onderliggende framework | — |
 ````

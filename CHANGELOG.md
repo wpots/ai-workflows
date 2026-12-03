@@ -235,7 +235,7 @@ Repo-internal changes (`README.md`, `docs/`, CI) don't get an entry.
   browser matrix, WCAG 2.2 AA, copy, edge cases). The deploy read-back now
   comes first, and the comment stays a draft while the deploy is unconfirmed.
   After posting, the recap names the move the assignee still has to make, such
-  as `RFW-288: In Progress → In Test`, with the ticket link; the skill neither
+  as `ACME-288: In Progress → In Test`, with the ticket link; the skill neither
   makes nor offers it.
   <!-- slack: Test-comment is nu voor het team, met checklist en dev-URL; de recap noemt de handmatige move met ticketlink -->
 - `service-cli` § Ticket status: a skill no longer offers a ticket move in its
@@ -607,8 +607,8 @@ Repo-internal changes (`README.md`, `docs/`, CI) don't get an entry.
   sets no resolution left `resolved` empty, so the query returned nothing
   without an error.
 - `commands/close-sprint.md` Phase 2: `git log --grep` takes `-E` and
-  `<TICKET>([^0-9]|$)`. A bare key also matched longer keys (`RFW-29` against
-  `RFW-291`), and `\b` is no word boundary in git's regex on macOS, so it found
+  `<TICKET>([^0-9]|$)`. A bare key also matched longer keys (`ACME-29` against
+  `ACME-291`), and `\b` is no word boundary in git's regex on macOS, so it found
   nothing without an error.
 - `commands/compact-sprint.md`: the sweep covers the whole repository, not only
   `docs/`. A reference from code, tests or config is left for its own MR
@@ -897,7 +897,7 @@ Repo-internal changes (`README.md`, `docs/`, CI) don't get an entry.
 ### Fixed
 
 - `start-project`: Deleting the MRs a new project copied from the template
-  before its first own MR does give the number back. On trimbos-website the
+  before its first own MR does give the number back. On one client project the
   first own MR got `!1` after the copied `!1` was deleted. Lane 0 and row 3a no
   longer say the number is lost. Row 3a now proposes deleting the copies while
   the project has no own MR yet.
@@ -1540,7 +1540,7 @@ Repo-internal changes (`README.md`, `docs/`, CI) don't get an entry.
   loops watch the MR, the deploy and the back-merges, and cleanup ends the
   run. One go covers every write, and a later invocation resumes from
   GitLab's state. Majors, migrations and source-code conflicts stop the run.
-  Adds evals 1–3. After the first real run (RefugeeWork): it installs exact
+  Adds evals 1–3. After the first real run (a client project): it installs exact
   versions, since a caret range picked up a framework minor published that
   week. The production build runs against a scratch database migrated with
   the production branch's migrations, since the developer's database carries
@@ -1933,7 +1933,7 @@ Repo-internal changes (`README.md`, `docs/`, CI) don't get an entry.
   two MRs, measuring each branch on its own, and a merge-the-union diff that
   proves nothing was dropped. Lives in
   `skills/create-pr/references/push-and-mr-mechanics.md`, anchored from the
-  skill's pre-flight and summarised in the runbook. Born in the InnovatieRoute
+  skill's pre-flight and summarised in the runbook. Born in a client project's
   caching work: one session's changes became five MRs, two of them sharing
   files, with no guidance on how to separate them safely.
 - `create-pr` — the two-step flow for an MR that needs both a file-based body
@@ -1951,7 +1951,7 @@ Repo-internal changes (`README.md`, `docs/`, CI) don't get an entry.
   lane flags durable content as `docs/todo/` follow-ups, rewrites the sprint
   changelog to the shared compact template, and removes the sprint folder
   behind a `sprint-<N>-bli-archive` git tag with a documented `git show`
-  retrieval path. Born in RefugeeWork: five sprint folders ≈ 130 delivered
+  retrieval path. Born in a client project: five sprint folders ≈ 130 delivered
   BLIs polluting every search with stale acceptance criteria and outdated
   technical notes.
 - `scripts/validate-skills.mjs` now budgets the pipeline-map's "enforced by
@@ -2070,7 +2070,7 @@ Repo-internal changes (`README.md`, `docs/`, CI) don't get an entry.
   section in the runbook, shared with `compact-sprint`) instead of "mirror the
   structure of sprint-1's changelog": one functional sentence per delivered
   row, deviations and accountability as bullets outside the tables, ticketless
-  rows self-contained, target size under 15 KB. RefugeeWork's sprint-5
+  rows self-contained, target size under 15 KB. A client project's sprint-5
   changelog had grown to 60 KB because BLI and tracker content leaked into
   table cells.
 - `skills/code-review` now reviews workflow-asset MRs (skills, commands,
@@ -2396,7 +2396,7 @@ Repo-internal changes (`README.md`, `docs/`, CI) don't get an entry.
   `skills/migration-check` catches for Payload — literal record/upload IDs that
   do not exist on the other instances, and locale assumptions.
 
-  Originated in the VWS innovatieroute project (two DatoCMS instances sharing a
+  Originated in a client project (two DatoCMS instances sharing a
   schema), generalized on the way up.
 
 ## [1.10.0] - 2026-07-30
@@ -2553,8 +2553,8 @@ Repo-internal changes (`README.md`, `docs/`, CI) don't get an entry.
   cross-request). New sections: runtime constraints the topology implies, how the
   layer boundary is enforced and at which severity, auth surfaces, background
   jobs, media, and **Known Architectural Debt** — tracked deviations with the
-  item that owns each one, kept separate from Open Questions. Distilled from the
-  RefugeeWork website's `docs/architecture.md`, the first real instance of this
+  item that owns each one, kept separate from Open Questions. Distilled from a
+  client website's `docs/architecture.md`, the first real instance of this
   document.
 - `skills/start-project` — Round 4 now covers system context, the runtime paths,
   boundary enforcement, and known deviations; the harvest additionally reads

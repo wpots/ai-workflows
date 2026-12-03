@@ -4,7 +4,7 @@ How lane 0 of `skills/start-project` lists what the template changed since the
 project's base. Read it before running check 2b.
 
 A project made from `development` starts on a line that keeps moving.
-trimbos-website took five template MRs in its first two days and kept four
+One project took five template MRs in its first two days and kept four
 more in a ports list it built by hand. This is the downstream counterpart of
 the harvest in `skills/upstream-to-unicore`, whose Step 1 says how to read the
 `owned` globs of `template.json` at `template.commit`.

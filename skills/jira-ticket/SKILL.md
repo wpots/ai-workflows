@@ -65,8 +65,8 @@ If the type is ambiguous, ask. The type drives the template (below) and the
 
 ## Context to load
 
-1. The project's tracker key (e.g. `RFW`, `ACME`). Look in `CONVENTIONS.md`,
-   `README`, or infer from the branch prefix (`RFW-158`). Do **not** hardcode it.
+1. The project's tracker key (e.g. `ACME`, `WEB`). Look in `CONVENTIONS.md`,
+   `README`, or infer from the branch prefix (`ACME-158`). Do **not** hardcode it.
 2. For **bugs** and code-grounded **tasks**: the relevant source files, so the
    root cause / touchpoints are grounded and not guessed. For **stories**: the
    feature area, enough to write realistic acceptance criteria.
@@ -132,7 +132,7 @@ If the type is ambiguous, ask. The type drives the template (below) and the
    not create, follow "Over the cap". On approval:
 
    ```bash
-   jira issue create -p RFW -t Story -s "<summary>" -a "<email>" -P <EPIC> \
+   jira issue create -p ACME -t Story -s "<summary>" -a "<email>" -P <EPIC> \
      -T <path/to/body.md> --no-input
    jira sprint add <sprint-id> <NEW-KEY>      # only when a sprint was chosen
    jira issue link <A> <B> Blocks             # only the links named at the confirm step

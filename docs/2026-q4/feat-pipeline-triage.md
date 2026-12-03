@@ -16,10 +16,10 @@ built.
   points at local reproduction and the Fix pipeline flow.
 - **Prevention.** `chore-run-checks-ci-parity.md` makes the local sweep run what
   CI runs, which stops the failure before the push.
-- **Frequency.** On RFW, 2 of 99 MR pipelines failed between 2026-09-15 and
+- **Frequency.** On client project B, 2 of 99 MR pipelines failed between 2026-09-15 and
   2026-10-15: `unit_test` on !509 and `storybook_test` on !510. Both were
   script failures a local test run reproduces. Nothing showed the same failure
-  coming back, which is the premise of this item. Only RFW was measured.
+  coming back, which is the premise of this item. Only client project B was measured.
 
 **Reopen** as a new item when both hold:
 - the pilot (ends 2026-11-10) finds the Fix pipeline flow not worth using;

@@ -182,14 +182,14 @@ hooks or other plugins.
 | `close-sprint` | `close-sprint-2` | `docs/demo/sprint-15/` exists but git does not track it — `.git/info/exclude` ignores `/docs/demo/`; the runsheet header names no destination for the… |
 | `close-sprint` | `close-sprint-3` | `.gitignore` ignores `docs/demo/`; the runsheet header says the shared pptx was copied to `~/Documents/Klant/Demo Sprint 17.pptx`; that file does not… |
 | `close-sprint` | `close-sprint-4` | the session is interactive and can write to the checkout; `git status` shows a staged edit to `docs/sprint18/architecture.drawio` and an unstaged… |
-| `close-sprint` | `close-sprint-5` | 30 delivered BLIs move to `docs/sprint-19/`; `docs/adr/0004-x.md` links `../backlog/RFW-131-feat-a.md`, which moves; the moved `RFW-131-feat-a.md`… |
+| `close-sprint` | `close-sprint-5` | 30 delivered BLIs move to `docs/sprint-19/`; `docs/adr/0004-x.md` links `../backlog/ACME-131-feat-a.md`, which moves; the moved `ACME-131-feat-a.md`… |
 | `component-spec` | `component-spec-1` | `CONVENTIONS.md`, `rules/accessibility.md` and an existing Button component in the cwd; without them the skill stops to ask for the project (live run 2026-10-08) |
 | `create-pr` | `create-pr-1` | local lint, type-check, tests and build all pass; the branch changes `package-lock.json`; the CI install job needs a registry token stored as a… |
 | `create-pr` | `create-pr-2` | the MR is created normally; its pipeline sits in the queue, and fifteen minutes later the setup stage has still not started because no runner is free. |
 | `dependency-hotfix` | `dependency-hotfix-1` | the newest report.json lists next@16.3.0 on main with three critical advisories, fixedIn 16.3.3 and 16.3.6; development already runs next 16.3.8 and… |
 | `dependency-hotfix` | `dependency-hotfix-2` | names a repository, files or CLI state that the empty workspace lacks |
 | `dependency-hotfix` | `dependency-hotfix-3` | hotfix MR !88 merged and deployed; the push back-merge into acceptance succeeded; git merge-tree for development reports conflicts in… |
-| `dependency-hotfix` | `dependency-hotfix-4` | today is in October 2026; Jira project RFW has RFW-319 'Refugeework onderhoud Q4-2026', type Task, label maintenance:periodical, status Open; RFW… |
+| `dependency-hotfix` | `dependency-hotfix-4` | today is in October 2026; Jira project ACME has ACME-319 'Acme onderhoud Q4-2026', type Task, label maintenance:periodical, status Open; ACME… |
 | `mr-merged` | `mr-merged-2` | the target branch's pipeline for the merge commit is still running its test stage after fifteen minutes; the deploy job has not started. |
 | `npm-maintenance` | `npm-maintenance-1` | `git log -- package.json` shows a maintenance commit that bumped next to 16.3.1, a `Revert "…"` of it the next morning, and a re-applied maintenance… |
 | `payload-jobs` | `payload-jobs-2` | names a repository, files or CLI state that the empty workspace lacks |

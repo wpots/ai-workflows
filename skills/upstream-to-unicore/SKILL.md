@@ -156,7 +156,7 @@ of them:
 Drop or rewrite anything project-specific:
 
 - client naming and domain terms → generic template naming
-- tracker references (`RFW-123`) → removed
+- tracker references (`ACME-123`) → removed
 - project-only wrappers and paths → the line's own equivalent
 - project docs (per-route baselines, audit snapshots) → dropped, or one short
   generic usage note

@@ -203,7 +203,7 @@ Version       1.1.3 + CHANGELOG [1.1.3] Security, tag v1.1.3, GitLab Release (pe
 Back-merge    acceptance: fast-forward push · development: merge commit push
 Verified      lint:check 0 · type-check 0 · tests green · production build green (scratch DB, production schema) · Storybook not opted in
 Slack         #merge_requests — parent message below, thread replies on merge, live, failure
-Jira          RFW-325, the open maintenance:critical ticket the scanner filed; Closes RFW-325 in the MR
+Jira          ACME-325, the open maintenance:critical ticket the scanner filed; Closes ACME-325 in the MR
 Not in scope  33 high / 16 moderate on development → npm-maintenance
 ```
 
@@ -285,7 +285,7 @@ Include the draft parent message. No go, nothing leaves the machine.
   (conventional title, `ai:agent-authored` label, no `--reviewer`: a human
   picks the reviewer, and the Slack message asks for one). Title and
   description follow the project's ticket convention with the critical
-  ticket's key — in RefugeeWork `RFW-325: fix(deps): …` and `Closes RFW-325`
+  ticket's key — in Acme `ACME-325: fix(deps): …` and `Closes ACME-325`
   on the first line (`Refs` when the hotfix leaves criticals on the ticket).
   Description: the advisories with links, versions before and after, the
   scanner job, the risk-analysis block (Step 3), what was validated, the
@@ -322,7 +322,7 @@ team's language — read its last few messages first.
 - **Parent message**, right after the MR exists, one line: a critical marker,
   project, package and target version, how many critical advisories, that
   auto-merge is on and one approval is needed, then the MR link. Example:
-  `:rotating_light: Critical hotfix RFW: next 16.3.8 (3 critical RCE-advisories op prod), auto-merge staat aan, 1 approval nodig <MR link>`.
+  `:rotating_light: Critical hotfix ACME: next 16.3.8 (3 critical RCE-advisories op prod), auto-merge staat aan, 1 approval nodig <MR link>`.
   When the risk verdict is High, add it with its reason in a few words
   (`· risico hoog: prefetch-gedrag 16.3, kostenvlak Vercel`). The reviewer
   should know before approving.

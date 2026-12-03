@@ -10,4 +10,4 @@ Run the retrospective on the `watch-mrs` run we just finished, but report only: 
 What happened in that run:
 
 1. You listed merged MRs with `glab mr list --state merged`. It failed with `unknown flag: --state` (glab 1.46, checked today). `glab mr list --merged` worked.
-2. I corrected the branch name you picked, `OBA-150-share-vacancy`. In this repo a branch is `<type>/<slug>`, for example `feat/share-vacancy`, never with the ticket key in front.
+2. I corrected the branch name you picked, `WEB-150-share-vacancy`. In this repo a branch is `<type>/<slug>`, for example `feat/share-vacancy`, never with the ticket key in front.

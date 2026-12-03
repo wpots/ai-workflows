@@ -238,7 +238,7 @@ Ready.
 draft
 
 Blocked on: PO — may an expired vacancy still be shared?
-Next step: developer asks the PO in the OBA-150 ticket
+Next step: developer asks the PO in the WEB-150 ticket
 ```
 
 ## Updating Existing Items

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Checks that a compact sprint changelog still carries every ticket the
 // original had in a table row, so the Phase 3 rewrite loses no delivered item.
-// A key counts as present only as a whole token: RFW-29 is not found in a file
-// that only names RFW-291.
+// A key counts as present only as a whole token: ACME-29 is not found in a file
+// that only names ACME-291.
 //
 // Usage: node check-changelog-keys.mjs <original.md> <compact.md>
 //   original: git show sprint-<M>-bli-archive:docs/sprint-<M>-changelog.md, or
@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 export const MAX_BYTES = 15 * 1024;
 
 const KEY = "[A-Z][A-Z0-9]*-[0-9A-Za-z]+";
-// A combined cell such as `RFW-264/265` is tracked by its first key.
+// A combined cell such as `ACME-264/265` is tracked by its first key.
 const ROW_KEY = new RegExp(`^\\|\\s*\`?(${KEY})(?:/[0-9A-Za-z]+)*\`?\\s*\\|`);
 const MENTIONED_KEY = /\b[A-Z][A-Z0-9]*-[0-9]+\b/g;
 

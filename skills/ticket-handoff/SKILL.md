@@ -161,7 +161,7 @@ jira issue list --jql 'project = <PROJECT> AND updated >= -30d' --raw \
 
 No match → use the flow's name and say so. Name the move as the assignee's
 action, with the link (`<server>/browse/<KEY>`, server from `jira serverinfo`):
-`RFW-288: In Test → Acceptatie — https://<site>.atlassian.net/browse/RFW-288`.
+`ACME-288: In Test → Acceptatie — https://<site>.atlassian.net/browse/ACME-288`.
 A ticket that is already where the class puts it needs no move; say so. Do not
 make the move or offer to.
 
